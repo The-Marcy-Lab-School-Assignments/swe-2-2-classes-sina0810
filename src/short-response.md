@@ -17,6 +17,7 @@ How would you explain to a budding developer what the drawbacks of using factory
 
 ## Response 1
 
+- 
 
 ---
 
@@ -56,3 +57,20 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+In this line of code the mistake is that they are trying to return the **#secrets** property directly. However, before the **secrets** there is a *hashtag #* that is used to make that property private. 
+- Before we do that we must modify the secrets so that way people from outside can't change the data that is in the secrets property. 
+- We have to make a copy of it and then return it, we can use the spread operator.  
+*Here is an example of it:*
+
+```js
+class Vault {
+  #secrets = [];
+  addSecret(newSecret) {
+    this.#secrets.push(newSecret);
+  }
+  listSecrets() {
+   return [...this.#secrets];
+  }
+}
+```
